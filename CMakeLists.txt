@@ -21,6 +21,11 @@ if(catkin_FOUND)
     )
 endif()
 
+find_package(ament_cmake QUIET)
+if(ament_cmake_FOUND)
+    message(STATUS "Found ament_cmake")
+endif()
+
 ##############################
 # 2️⃣ 纯 C++ 依赖
 ##############################
@@ -42,7 +47,11 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
+  Eigen3::Eigen
 )
+
+# Uncomment this if there are pure ros2 package dependency
+# ament_target_dependencies(${PROJECT_NAME} PUBLIC rclcpp)
 
 ##############################
 # 4️⃣ 可执行文件（独立测试）
@@ -97,6 +106,8 @@ install(FILES
 # 5️⃣ ROS1 测试与安装
 ##############################
 if(catkin_FOUND)
+    message(STATUS "Catkin install")
+
     # 安装库和头文件
     install(TARGETS ${PROJECT_NAME}
         ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
@@ -111,9 +122,8 @@ endif()
 ##############################
 # 6️⃣ ROS2 / ament_cmake 支持
 ##############################
-find_package(ament_cmake QUIET)
 if(ament_cmake_FOUND)
-    message(STATUS "Found ament_cmake")
+    message(STATUS "Ament install")
 
     # 安装可执行文件
     install(TARGETS template_class_test
