@@ -8,6 +8,10 @@
 
     <!-- <buildtool_depend>catkin</buildtool_depend> -->
     <buildtool_depend>ament_cmake</buildtool_depend>
+
+    <!-- This makes colcon or catkin aware of the dependency of package, 
+        so you don't need to specify it explicitly when building -->
+    <!-- <depend>rclcpp</depend> --> 
     
     <export>
         <build_type>ament_cmake</build_type>
